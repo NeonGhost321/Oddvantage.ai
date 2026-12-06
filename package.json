@@ -1,0 +1,32 @@
+{
+  "name": "odd-vantage-landing",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Odd Vantage — AI sports predictions landing page",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host",
+    "check": "tsc --noEmit",
+    "apk": "bash android/build.sh",
+    "serve:apk": "python3 android/serve_apk.py",
+    "expose:apk": "bash android/keep_exposed.sh",
+    "expose:apk:once": "node android/tunnel.mjs"
+  },
+  "dependencies": {
+    "motion": "^14.14.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@opencode/plugin": "^2.4.2",
+    "@rolldown/binding-android-arm64": "1.3.4",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "localtunnel": "^2.0.2",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.0"
+  }
+}

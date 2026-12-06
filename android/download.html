@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101216" />
+  <title>Install ODD-Vantage — live test build</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101216;
+      --panel: rgba(255, 255, 255, 0.055);
+      --line: rgba(255, 255, 255, 0.12);
+      --text: #f4f6f1;
+      --muted: #a7b0bd;
+      --lime: #bef53e;
+      --sky: #74b9ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(900px 520px at 12% -10%, rgba(190, 245, 62, 0.13), transparent 60%),
+        radial-gradient(700px 460px at 105% 20%, rgba(116, 185, 255, 0.10), transparent 62%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+      display: grid;
+      place-items: center;
+      padding: 28px 18px;
+    }
+
+    main {
+      width: min(560px, 100%);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 30px;
+      background: var(--panel);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.42);
+      backdrop-filter: blur(18px);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border: 1px solid rgba(190, 245, 62, 0.32);
+      border-radius: 999px;
+      color: var(--lime);
+      background: rgba(190, 245, 62, 0.08);
+      font: 600 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 14px var(--lime);
+    }
+
+    h1 {
+      margin: 22px 0 10px;
+      font-size: clamp(2rem, 8vw, 3rem);
+      line-height: 1.02;
+      letter-spacing: -0.045em;
+    }
+
+    p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .actions {
+      display: grid;
+      gap: 10px;
+      margin: 26px 0 22px;
+    }
+
+    a.button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 54px;
+      border-radius: 15px;
+      text-decoration: none;
+      font-weight: 750;
+      letter-spacing: -0.01em;
+    }
+
+    .primary {
+      color: #12150f;
+      background: var(--lime);
+      box-shadow: 0 12px 34px rgba(190, 245, 62, 0.22);
+    }
+
+    .secondary {
+      color: var(--text);
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    ol {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    li + li { margin-top: 5px; }
+
+    .meta {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font: 500 11px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .meta strong { color: var(--sky); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="badge"><span class="dot"></span> ODD-Vantage · live test build</span>
+    <h1>Install the Android test build</h1>
+    <p>
+      Phase 01 shell with the original landing page preserved, expanded navigation,
+      swipe gestures, dark/light themes and the Android back bridge. All data shown
+      is illustrative sample data.
+    </p>
+
+    <div class="actions">
+      <a class="button primary" href="/odd-vantage.apk" download="odd-vantage.apk">Download APK</a>
+      <a class="button secondary" href="/odd-vantage.apk">Open direct APK link</a>
+    </div>
+
+    <ol>
+      <li>Tap <strong>Download APK</strong>.</li>
+      <li>When the download finishes, tap the notification.</li>
+      <li>If prompted, allow “Install unknown apps” for your browser.</li>
+      <li>Open <strong>ODD</strong> and run the QA checklist from <code>QA_REPORT.md</code>.</li>
+    </ol>
+
+    <div class="meta">
+      Package: <strong>com.oddvantage.app</strong><br />
+      Build: debug-signed · v1/v2/v3 verified · ~1.3 MB<br />
+      No permissions or network access required by the bundled app.
+    </div>
+  </main>
+</body>
+</html>

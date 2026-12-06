@@ -1,0 +1,77 @@
+:root {
+  --ink: #16181c;
+  --ink-deep: #101216;
+  --surface: #1c1f24;
+  --glass: rgba(32, 35, 41, 0.56);
+  --glass-strong: rgba(38, 42, 48, 0.78);
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --lime: #bef53e;
+  --amber: #e3b46a;
+  --teal: #6fd3c4;
+  --violet: #b39bf0;
+  --red: #ef6b5a;
+  --text: #f2f4f0;
+  --muted: #9aa0a6;
+  --glow-lime: rgba(190, 245, 62, 0.32);
+  --glow-amber: rgba(227, 180, 106, 0.28);
+  --glow-teal: rgba(111, 211, 196, 0.26);
+  --dur-instant: 140ms;
+  --dur-fast: 200ms;
+  --dur-base: 320ms;
+  --dur-slow: 600ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.glass-card {
+  position: relative;
+  border-radius: 18px;
+  background: linear-gradient(160deg, var(--glass-strong), var(--glass));
+  border: 1px solid var(--line);
+  backdrop-filter: blur(18px);
+}
+
+.glass-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(140deg, rgba(190, 245, 62, 0.5), transparent 45%, rgba(227, 180, 106, 0.4));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.45;
+  transition: opacity var(--dur-base) var(--ease-ui);
+  pointer-events: none;
+}
+
+.glass-card:hover::after { opacity: 0.9; }
+
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  pointer-events: none;
+  opacity: 0.5;
+  will-change: transform;
+}
+
+.section-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.55;
+}
+
+.logo-odd {
+  display: inline-block;
+  width: 92px;
+  aspect-ratio: 837 / 313;
+  background: currentColor;
+  -webkit-mask: url("../../../src/assets/odd-mark.png") center / contain no-repeat;
+  mask: url("../../../src/assets/odd-mark.png") center / contain no-repeat;
+}

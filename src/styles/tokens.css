@@ -1,0 +1,135 @@
+/* ============================================================
+   Advantage / ODD-Vantage — single source of design tokens
+   Dark is the default; light is opt-in via [data-theme="light"].
+   ============================================================ */
+:root {
+  /* Surfaces */
+  --ink: #16181c;
+  --ink-deep: #101216;
+  --surface: #1c1f24;
+  --surface-2: #22252b;
+  --glass-fill: rgba(32, 35, 41, 0.56);
+  --glass-fill-strong: rgba(38, 42, 48, 0.78);
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --line-subtle: rgba(255, 255, 255, 0.055);
+  --line-accent: rgba(190, 245, 62, 0.32);
+  --scrim: rgba(0, 0, 0, 0.24);
+  --modal-scrim: rgba(8, 10, 14, 0.72);
+  --ambient-lime: rgba(190, 245, 62, 0.07);
+  --ambient-amber: rgba(227, 180, 106, 0.05);
+  --grid-line: rgba(255, 255, 255, 0.025);
+  --surface-fill: rgba(255, 255, 255, 0.04);
+  --surface-fill-subtle: rgba(255, 255, 255, 0.018);
+  --inset-fill: rgba(0, 0, 0, 0.24);
+  --track-fill: rgba(255, 255, 255, 0.07);
+  --menu-bg: rgba(22, 24, 28, 0.96);
+  --footer-bg: rgba(16, 18, 22, 0.7);
+
+  /* Signature + accents */
+  --lime: #bef53e;          /* readable on dark */
+  --lime-bg: #bef53e;       /* filled surfaces */
+  --lime-bg-hover: #ccff57;
+  --on-lime: #151a08;
+  --lime-dim: #a3d92f;
+  --amber: #e3b46a;
+  --sky: #6cc7ff;           /* Advantage secondary accent */
+  --sky-dim: #4aa8e8;
+  --teal: #6fd3c4;
+  --violet: #b39bf0;
+  --red: #ef6b5a;
+
+  /* Text */
+  --text: #f2f4f0;
+  --muted: #9aa0a6;
+  --muted-2: #737a83;
+
+  /* Glow */
+  --glow-lime: rgba(190, 245, 62, 0.32);
+  --glow-amber: rgba(227, 180, 106, 0.28);
+  --glow-sky: rgba(108, 199, 255, 0.26);
+  --glow-teal: rgba(111, 211, 196, 0.26);
+
+  /* Typography */
+  --font-sans: "Inter Tight", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --text-xs: 11px;
+  --text-sm: 13px;
+  --text-base: 16px;
+  --text-lg: 20px;
+  --text-xl: 28px;
+  --tracking-wide: 0.12em;
+
+  /* Space + radius */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --radius-sm: 9px;
+  --radius-md: 13px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --dur-instant: 140ms;
+  --dur-fast: 200ms;
+  --dur-base: 320ms;
+  --dur-slow: 600ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Pointer ambient */
+  --mx: 50vw;
+  --my: 40vh;
+
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --ink: #f2f4f0;
+  --ink-deep: #e6eae3;
+  --surface: #ffffff;
+  --surface-2: #f1f4ee;
+  --glass-fill: rgba(255, 255, 255, 0.72);
+  --glass-fill-strong: rgba(255, 255, 255, 0.92);
+  --line: rgba(22, 24, 28, 0.10);
+  --line-strong: rgba(22, 24, 28, 0.18);
+  --line-subtle: rgba(22, 24, 28, 0.075);
+  --line-accent: rgba(98, 143, 10, 0.32);
+  --scrim: rgba(255, 255, 255, 0.68);
+  --modal-scrim: rgba(22, 24, 28, 0.32);
+  --ambient-lime: rgba(120, 175, 20, 0.10);
+  --ambient-amber: rgba(180, 120, 30, 0.08);
+  --grid-line: rgba(22, 24, 28, 0.04);
+  --surface-fill: rgba(22, 24, 28, 0.04);
+  --surface-fill-subtle: rgba(22, 24, 28, 0.02);
+  --inset-fill: rgba(22, 24, 28, 0.05);
+  --track-fill: rgba(22, 24, 28, 0.10);
+  --menu-bg: rgba(255, 255, 255, 0.96);
+  --footer-bg: rgba(255, 255, 255, 0.7);
+
+  --lime: #628f0a;          /* contrast-safe text on light */
+  --lime-bg: #a8df28;       /* filled surfaces remain lemon */
+  --lime-bg-hover: #b9eb43;
+  --on-lime: #12160a;
+  --amber: #9a6418;
+  --sky: #1768a6;
+  --sky-dim: #10527f;
+  --teal: #177d70;
+  --violet: #6a50b0;
+  --red: #c13d32;
+
+  --text: #16181c;
+  --muted: #5b626b;
+  --muted-2: #7b828b;
+
+  --glow-lime: rgba(120, 175, 20, 0.20);
+  --glow-amber: rgba(180, 120, 30, 0.18);
+  --glow-sky: rgba(40, 130, 200, 0.18);
+  --glow-teal: rgba(30, 140, 125, 0.18);
+
+  color-scheme: light;
+}
