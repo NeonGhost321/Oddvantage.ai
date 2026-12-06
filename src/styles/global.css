@@ -275,6 +275,17 @@ button { cursor: pointer; }
 .chip--sky { color: var(--sky); border-color: var(--glow-sky); background: rgba(108,199,255,.08); }
 .chip--amber { color: var(--amber); border-color: var(--glow-amber); background: rgba(227,180,106,.08); }
 
+.ai-provider-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border-radius: var(--radius-md);
+  border: 1px solid var(--line); background: var(--surface-fill);
+  color: var(--muted); font-family: var(--font-mono); font-size: var(--text-xs);
+  letter-spacing: .08em; text-transform: uppercase; cursor: pointer;
+  transition: all var(--dur-fast) var(--ease-ui);
+}
+.ai-provider-chip:hover { border-color: var(--line-accent); color: var(--text); }
+.ai-provider-chip.is-active { color: var(--on-lime); background: var(--lime-bg); border-color: transparent; }
+
 .icon-button {
   display: inline-grid; place-items: center; flex-shrink: 0;
   border: 1px solid var(--line-strong); border-radius: var(--radius-md);

@@ -1,8 +1,8 @@
-import { useMemo, useState, type ReactNode } from "react"
+import { useMemo, useState, type ChangeEvent, type ReactNode } from "react"
 import { Chip, GlassCard } from "../ui"
 import { Pressable, Stagger, StaggerItem } from "../../motion"
 import { fixtures, type Fixture, type Sport } from "../../data/sample"
-import { availableSports, usePreferences } from "../../state/Preferences"
+import { availableSports, type AIProvider, usePreferences } from "../../state/Preferences"
 import { useNavigation } from "../../navigation/NavigationProvider"
 import { getDestination } from "../../navigation/registry"
 import { ArrowRight, Mail } from "../Icons"
@@ -316,10 +316,22 @@ function SettingsSurface() {
 }
 
 function AdvancedSettingsSurface() {
-  const { reset } = usePreferences()
+  const { reset, setAIProvider, setAIBaseUrl, setAIEndpoint, setAIApiKey, setAIModelName, setAILocalModelPath } = usePreferences()
+  const { preferences } = usePreferences()
   const [confirming, setConfirming] = useState(false)
+  const [localFile, setLocalFile] = useState<File | null>(null)
+
+  const handleLocalFile = (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0] ?? null
+    setLocalFile(file)
+    if (file) {
+      setAILocalModelPath(file.name)
+      setAIProvider("local")
+    }
+  }
+
   return (
-    <ModuleShell header={{ id: "advanced-settings", eyebrow: "Profile", title: "Advanced Settings", subtitle: "Provider wiring and local data controls.", chips: ["Adapter", "No credentials stored"] }}>
+    <ModuleShell header={{ id: "advanced-settings", eyebrow: "Profile", title: "Advanced Settings", subtitle: "Provider wiring, local data controls and offline AI model setup.", chips: ["Adapter", "Offline AI", "No credentials stored"] }}>
       <StaggerItem className="content-block">
         <GlassCard className="content-card">
           <h3>Data provider</h3>
@@ -329,9 +341,51 @@ function AdvancedSettingsSurface() {
         </GlassCard>
       </StaggerItem>
       <StaggerItem className="content-block">
+        <GlassCard tone="sky" className="content-card">
+          <h3>Offline AI Model Setup</h3>
+          <p>Configure an AI provider for AVIS Intelligence and research assistance. No model is connected in this build — these settings are stored on this device only and are applied when a real backend is specified.</p>
+          <div className="surface-filters">
+            {["none", "cloud", "local"].map((provider) => (
+              <button
+                key={provider}
+                type="button"
+                className={`ai-provider-chip${preferences.aiProvider === provider ? " is-active" : ""}`}
+                aria-pressed={preferences.aiProvider === provider}
+                onClick={() => setAIProvider(provider as AIProvider)}
+              >
+                {provider === "none" ? "None" : provider === "cloud" ? "Cloud (base URL)" : "Local (file)"}
+              </button>
+            ))}
+          </div>
+          {preferences.aiProvider === "cloud" && (
+            <div className="content-grid content-grid--1">
+              <GlassCard className="content-card">
+                <label className="surface-select"><span>Base URL</span><input type="url" placeholder="https://api.example.com/v1" value={preferences.aiBaseUrl} onChange={(e) => setAIBaseUrl(e.target.value)} /></label>
+                <label className="surface-select"><span>Endpoint</span><input type="text" placeholder="/chat/completions" value={preferences.aiEndpoint} onChange={(e) => setAIEndpoint(e.target.value)} /></label>
+                <label className="surface-select"><span>API Key</span><input type="password" placeholder="sk-..." value={preferences.aiApiKey} onChange={(e) => setAIApiKey(e.target.value)} /></label>
+                <label className="surface-select"><span>Model name</span><input type="text" placeholder="gpt-4o-mini" value={preferences.aiModelName} onChange={(e) => setAIModelName(e.target.value)} /></label>
+              </GlassCard>
+            </div>
+          )}
+          {preferences.aiProvider === "local" && (
+            <div className="content-grid content-grid--1">
+              <GlassCard className="content-card">
+                <label className="surface-select"><span>Model file (from device storage)</span><input type="file" accept=".gguf,.bin,.safetensors,.pt,.pth,.onnx" onChange={handleLocalFile} /></label>
+                {localFile && <p className="surface-helper">Selected: {localFile.name} ({Math.round(localFile.size / 1024)} KB). Path stored locally only; no model is loaded or executed.</p>}
+                <label className="surface-select"><span>Model name</span><input type="text" placeholder="llama-3.2-3b" value={preferences.aiModelName} onChange={(e) => setAIModelName(e.target.value)} /></label>
+              </GlassCard>
+            </div>
+          )}
+          <div className="content-note content-note--demo" role="note">
+            <strong>Honest by design</strong>
+            <p>API keys and model paths are stored in this WebView's local storage only. No model is downloaded, loaded or executed here. AVIS Intelligence and research features remain unavailable until a real AI backend is specified and connected.</p>
+          </div>
+        </GlassCard>
+      </StaggerItem>
+      <StaggerItem className="content-block">
         <GlassCard tone="amber" className="content-card">
           <h3>Reset everything</h3>
-          <p>Clears preferences, the betslip and saved slips on this device. No account or server data is involved.</p>
+          <p>Clears preferences, AI model settings, the betslip and saved slips on this device. No account or server data is involved.</p>
           {confirming ? (
             <div className="content-actions">
               <Pressable size="sm" variant="primary" onClick={() => { reset(); setConfirming(false) }}>Yes, reset</Pressable>
@@ -343,7 +397,7 @@ function AdvancedSettingsSurface() {
         </GlassCard>
       </StaggerItem>
       <StaggerItem className="content-block">
-        <div className="content-note content-note--demo" role="note"><strong>No credentials</strong><p>No API key, email or payment detail is requested or stored by this build.</p></div>
+        <div className="content-note content-note--demo" role="note"><strong>No credentials</strong><p>No API key, email or payment detail is requested or stored by this build beyond your locally saved AI configuration.</p></div>
       </StaggerItem>
     </ModuleShell>
   )

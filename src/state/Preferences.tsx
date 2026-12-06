@@ -3,6 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 export type OddsFormat = "decimal" | "fractional"
 export type ResearchDepth = "quick" | "balanced" | "deep"
 export type RiskAppetite = "conservative" | "balanced" | "exploratory"
+export type AIProvider = "none" | "cloud" | "local"
 
 export type Preferences = {
   /** Favourite sports pre-filter the desk; every sport stays browsable. */
@@ -12,6 +13,18 @@ export type Preferences = {
   riskAppetite: RiskAppetite
   /** Sample-fixture ids saved on this device. No stakes, no account, no payment. */
   picks: string[]
+  /** Offline AI model provider: none, cloud (base url/endpoint) or local (file path). */
+  aiProvider: AIProvider
+  /** Cloud AI base URL. */
+  aiBaseUrl: string
+  /** Cloud AI endpoint path. */
+  aiEndpoint: string
+  /** Cloud AI API key (stored locally only, never sent anywhere). */
+  aiApiKey: string
+  /** AI model name or identifier. */
+  aiModelName: string
+  /** Local AI model file path (uploaded from device storage). */
+  aiLocalModelPath: string
 }
 
 const STORAGE_KEY = "oddvantage-preferences-v1"
@@ -22,6 +35,12 @@ const defaults: Preferences = {
   researchDepth: "balanced",
   riskAppetite: "balanced",
   picks: [],
+  aiProvider: "none",
+  aiBaseUrl: "",
+  aiEndpoint: "",
+  aiApiKey: "",
+  aiModelName: "",
+  aiLocalModelPath: "",
 }
 
 const sports = ["Football", "Basketball", "Tennis", "Baseball"]
@@ -40,6 +59,12 @@ function readStored(): Preferences {
       researchDepth: parsed.researchDepth === "quick" || parsed.researchDepth === "deep" ? parsed.researchDepth : "balanced",
       riskAppetite: parsed.riskAppetite === "conservative" || parsed.riskAppetite === "exploratory" ? parsed.riskAppetite : "balanced",
       picks: Array.isArray(parsed.picks) ? parsed.picks.filter((id): id is string => typeof id === "string") : [],
+      aiProvider: parsed.aiProvider === "cloud" || parsed.aiProvider === "local" ? parsed.aiProvider : "none",
+      aiBaseUrl: typeof parsed.aiBaseUrl === "string" ? parsed.aiBaseUrl : "",
+      aiEndpoint: typeof parsed.aiEndpoint === "string" ? parsed.aiEndpoint : "",
+      aiApiKey: typeof parsed.aiApiKey === "string" ? parsed.aiApiKey : "",
+      aiModelName: typeof parsed.aiModelName === "string" ? parsed.aiModelName : "",
+      aiLocalModelPath: typeof parsed.aiLocalModelPath === "string" ? parsed.aiLocalModelPath : "",
     }
   } catch {
     return defaults
@@ -55,6 +80,12 @@ type PreferencesContextValue = {
   togglePick: (id: string) => void
   clearPicks: () => void
   reset: () => void
+  setAIProvider: (value: AIProvider) => void
+  setAIBaseUrl: (value: string) => void
+  setAIEndpoint: (value: string) => void
+  setAIApiKey: (value: string) => void
+  setAIModelName: (value: string) => void
+  setAILocalModelPath: (value: string) => void
 }
 
 const PreferencesContext = createContext<PreferencesContextValue | null>(null)
@@ -99,6 +130,12 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     togglePick,
     clearPicks,
     reset,
+    setAIProvider: (aiProvider) => setPreferences((current) => ({ ...current, aiProvider })),
+    setAIBaseUrl: (aiBaseUrl) => setPreferences((current) => ({ ...current, aiBaseUrl })),
+    setAIEndpoint: (aiEndpoint) => setPreferences((current) => ({ ...current, aiEndpoint })),
+    setAIApiKey: (aiApiKey) => setPreferences((current) => ({ ...current, aiApiKey })),
+    setAIModelName: (aiModelName) => setPreferences((current) => ({ ...current, aiModelName })),
+    setAILocalModelPath: (aiLocalModelPath) => setPreferences((current) => ({ ...current, aiLocalModelPath })),
   }), [preferences, toggleSport, togglePick, clearPicks, reset])
 
   return <PreferencesContext.Provider value={value}>{children}</PreferencesContext.Provider>
